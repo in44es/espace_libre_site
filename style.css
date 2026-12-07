@@ -427,6 +427,142 @@ a:hover {
   border: 1px solid var(--border);
 }
 
+/* --- Rubriques automatiques des suivants (depots/) --- */
+.depots-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.6rem;
+}
+
+.depots-tab {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.depots-tab:hover {
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+
+.depots-tab.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.depots-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+.depots-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.depots-group-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: #edf3ff;
+}
+
+.depots-empty {
+  padding: 1.15rem 1.3rem;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border);
+  background: rgba(15, 23, 42, 0.45);
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.depots-audio-strip {
+  padding: 0;
+}
+
+.depots-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.depot-image-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.depot-image-card img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background: var(--bg-code);
+}
+
+.depot-image-caption {
+  padding: 0.6rem 0.85rem;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--text-soft);
+  border-top: 1px solid var(--border);
+  word-break: break-all;
+}
+
+.depot-page-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  color: var(--mint);
+}
+
+.depot-page-link:hover {
+  color: #b2f5d8;
+}
+
+.rubriques-guide {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.7rem;
+}
+
+.rubrique-guide-item {
+  background: rgba(8, 13, 26, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+}
+
+.rubrique-guide-item strong {
+  display: block;
+  color: var(--text-main);
+  margin-bottom: 0.2rem;
+}
+
 /* --- Pied de page --- */
 .site-footer {
   padding: 2.5rem 0 3.5rem;
