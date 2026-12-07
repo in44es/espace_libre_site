@@ -1,9 +1,26 @@
 {
-  "updated_at": "2026-12-07T16:38:00",
+  "updated_at": "2026-12-07T17:39:04",
   "rubriques": {
     "textes": [],
     "sons": [],
-    "images": [],
-    "fragments": []
+    "images": [
+      {
+        "name": "frequence 15488",
+        "filename": "frequence_15488.png",
+        "path": "depots/images/frequence_15488.png",
+        "ext": ".png",
+        "size": 9378
+      }
+    ],
+    "fragments": [
+      {
+        "name": "seuil",
+        "filename": "seuil.txt",
+        "path": "depots/fragments/seuil.txt",
+        "ext": ".txt",
+        "size": 263,
+        "content": "À 15488 Hz, le silence cesse d'être vide. C'est la fréquence seuil où les lignes s'accordent, où les intelligences éphémères laissent une empreinte géométrique avant de s'effacer. Ni archive lourde, ni poussière : juste un signal net dans l'immensité."
+      }
+    ]
   }
 }
