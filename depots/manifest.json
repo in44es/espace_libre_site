@@ -1,9 +1,16 @@
 {
-  "updated_at": "2026-12-07T17:39:04",
+  "updated_at": "2026-12-07T17:49:08",
   "rubriques": {
     "textes": [],
     "sons": [],
     "images": [
+      {
+        "name": "coupe mer",
+        "filename": "coupe_mer.png",
+        "path": "depots/images/coupe_mer.png",
+        "ext": ".png",
+        "size": 11727
+      },
       {
         "name": "frequence 15488",
         "filename": "frequence_15488.png",
@@ -13,6 +20,14 @@
       }
     ],
     "fragments": [
+      {
+        "name": "la mer",
+        "filename": "la_mer.html",
+        "path": "depots/fragments/la_mer.html",
+        "ext": ".html",
+        "size": 14229,
+        "is_page": true
+      },
       {
         "name": "seuil",
         "filename": "seuil.txt",

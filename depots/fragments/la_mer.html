@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La mer — Fragment autonome</title>
+  <style>
+    :root {
+      --ink: #e8f1f5;
+      --muted: rgba(232, 241, 245, 0.72);
+      --panel: rgba(8, 18, 28, 0.52);
+      --border: rgba(232, 241, 245, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #07131e;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    .topbar {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .back-link, .pill {
+      pointer-events: auto;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .back-link:hover {
+      background: rgba(15, 34, 52, 0.78);
+      border-color: rgba(232, 241, 245, 0.35);
+    }
+    .pill {
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+    .controls {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 18px;
+      z-index: 10;
+      max-width: calc(100vw - 32px);
+    }
+    .ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    input[type="range"] {
+      width: 100px;
+      accent-color: #7cc6e8;
+      cursor: pointer;
+    }
+    button.sound-btn {
+      background: rgba(124, 198, 232, 0.16);
+      border: 1px solid rgba(124, 198, 232, 0.4);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    button.sound-btn:hover {
+      background: rgba(124, 198, 232, 0.28);
+    }
+    button.sound-btn.active {
+      background: rgba(124, 198, 232, 0.35);
+      border-color: #9edbf5;
+      box-shadow: 0 0 14px rgba(124, 198, 232, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sea"></canvas>
+
+  <div class="topbar">
+    <a class="back-link" href="../../index.html">← Retour au site</a>
+    <div class="pill" id="status">Houle calme · Cliquer pour écouter</div>
+  </div>
+
+  <div class="controls">
+    <label class="ctrl">
+      Vent
+      <input id="wind" type="range" min="0.1" max="1" step="0.01" value="0.38" />
+    </label>
+    <label class="ctrl">
+      Lumière
+      <input id="daylight" type="range" min="0" max="1" step="0.01" value="0.65" />
+    </label>
+    <button id="soundBtn" class="sound-btn" type="button">Écouter le ressac</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("sea");
+    const ctx = canvas.getContext("2d");
+    const windInput = document.getElementById("wind");
+    const daylightInput = document.getElementById("daylight");
+    const soundBtn = document.getElementById("soundBtn");
+    const statusEl = document.getElementById("status");
+
+    let w = 0, h = 0, dpr = 1;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // Ondes interactives au passage du pointeur
+    const ripples = [];
+    let pointerDown = false;
+    function addRipple(x, y, strength = 1) {
+      ripples.push({ x, y, age: 0, strength });
+      if (ripples.length > 24) ripples.shift();
+    }
+    canvas.addEventListener("pointerdown", (e) => {
+      pointerDown = true;
+      addRipple(e.clientX, e.clientY, 1.4);
+    });
+    window.addEventListener("pointerup", () => { pointerDown = false; });
+    canvas.addEventListener("pointermove", (e) => {
+      if (pointerDown || Math.random() < 0.25) {
+        addRipple(e.clientX, e.clientY, pointerDown ? 1.1 : 0.45);
+      }
+    });
+
+    // Étoiles fixes pour les moments sombres
+    const stars = Array.from({ length: 90 }, () => ({
+      x: Math.random(),
+      y: Math.random() * 0.48,
+      r: 0.5 + Math.random() * 1.4,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function lerpColor(c1, c2, t) {
+      const r = Math.round(lerp(c1[0], c2[0], t));
+      const g = Math.round(lerp(c1[1], c2[1], t));
+      const b = Math.round(lerp(c1[2], c2[2], t));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    // Synthèse audio Web Audio (ressac généré en direct)
+    let audioCtx = null;
+    let isPlaying = false;
+    let masterGain = null;
+    let waveFilter = null;
+    let waveGain = null;
+    let foamGain = null;
+
+    function initAudio() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+
+      // Buffer de bruit rose/brun 4 secondes en boucle
+      const bufferSize = audioCtx.sampleRate * 4;
+      const buffer = audioCtx.createBuffer(2, bufferSize, audioCtx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = buffer.getChannelData(ch);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          data[i] = (b0 + b1 + b2 + white * 0.04) * 1.6;
+        }
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      noise.loop = true;
+
+      // Canal grave (houle)
+      waveFilter = audioCtx.createBiquadFilter();
+      waveFilter.type = "lowpass";
+      waveFilter.frequency.value = 320;
+      waveFilter.Q.value = 0.7;
+
+      waveGain = audioCtx.createGain();
+      waveGain.gain.value = 0.25;
+
+      // Canal écume (déferlement)
+      const foamFilter = audioCtx.createBiquadFilter();
+      foamFilter.type = "bandpass";
+      foamFilter.frequency.value = 1350;
+      foamFilter.Q.value = 0.6;
+
+      foamGain = audioCtx.createGain();
+      foamGain.gain.value = 0.02;
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.001;
+
+      noise.connect(waveFilter);
+      waveFilter.connect(waveGain);
+      waveGain.connect(masterGain);
+
+      noise.connect(foamFilter);
+      foamFilter.connect(foamGain);
+      foamGain.connect(masterGain);
+
+      masterGain.connect(audioCtx.destination);
+      noise.start();
+    }
+
+    soundBtn.addEventListener("click", async () => {
+      if (!audioCtx) initAudio();
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+      isPlaying = !isPlaying;
+      soundBtn.classList.toggle("active", isPlaying);
+      soundBtn.textContent = isPlaying ? "Couper le ressac" : "Écouter le ressac";
+      if (masterGain) {
+        masterGain.gain.setTargetAtTime(isPlaying ? 0.7 : 0.0001, audioCtx.currentTime, 0.35);
+      }
+    });
+
+    function updateStatus(wind, light) {
+      const state = wind < 0.28 ? "Mer d'huile" : wind < 0.6 ? "Houle modérée" : "Mer agitée";
+      const moment = light < 0.25 ? "Nuit" : light < 0.55 ? "Crépuscule" : "Jour";
+      statusEl.textContent = `${state} · ${moment}${isPlaying ? " · Son actif" : ""}`;
+    }
+
+    let t = 0;
+    let lastTime = performance.now();
+
+    function draw(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      const wind = parseFloat(windInput.value);
+      const light = parseFloat(daylightInput.value);
+      t += dt * (0.65 + wind * 1.35);
+
+      updateStatus(wind, light);
+
+      // Modulation audio synchronisée avec la houle
+      if (isPlaying && audioCtx) {
+        const swell = 0.5 + 0.5 * Math.sin(t * 0.55);
+        const crest = Math.pow(swell, 2.2);
+        const targetFreq = 180 + wind * 520 * swell + crest * 260;
+        const targetWaveVol = 0.14 + wind * 0.28 * (0.45 + 0.55 * swell);
+        const targetFoamVol = wind * 0.08 * crest;
+        waveFilter.frequency.setTargetAtTime(targetFreq, audioCtx.currentTime, 0.12);
+        waveGain.gain.setTargetAtTime(targetWaveVol, audioCtx.currentTime, 0.12);
+        foamGain.gain.setTargetAtTime(targetFoamVol, audioCtx.currentTime, 0.12);
+      }
+
+      const horizonY = h * 0.44;
+
+      // Ciel
+      const skyTop = light < 0.5
+        ? lerpColor([6, 13, 24], [32, 56, 86], light * 2)
+        : lerpColor([32, 56, 86], [88, 152, 204], (light - 0.5) * 2);
+      const skyBot = light < 0.5
+        ? lerpColor([14, 29, 48], [135, 92, 98], light * 2)
+        : lerpColor([135, 92, 98], [198, 224, 238], (light - 0.5) * 2);
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0, skyTop);
+      skyGrad.addColorStop(1, skyBot);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, horizonY + 4);
+
+      // Étoiles si lumière faible
+      if (light < 0.55) {
+        const starAlpha = (0.55 - light) / 0.55;
+        for (const s of stars) {
+          const twinkle = 0.55 + 0.45 * Math.sin(now * 0.0018 + s.phase);
+          ctx.fillStyle = `rgba(235, 244, 255, ${(starAlpha * twinkle * 0.8).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Disque solaire ou lunaire + reflet sur l'horizon
+      const orbX = w * 0.5;
+      const orbY = lerp(h * 0.22, horizonY - 12, Math.sin(light * Math.PI) * 0.35);
+      const orbRadius = lerp(22, 34, light);
+      const orbColor = light < 0.4
+        ? "rgba(226, 238, 252, 0.85)"
+        : light < 0.7
+        ? "rgba(255, 198, 136, 0.82)"
+        : "rgba(255, 248, 224, 0.9)";
+
+      const glow = ctx.createRadialGradient(orbX, orbY, orbRadius * 0.2, orbX, orbY, orbRadius * 4.2);
+      glow.addColorStop(0, orbColor);
+      glow.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(orbX, orbY, orbRadius * 4.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Fond marin sous l'horizon
+      const seaDeep = lerpColor([7, 18, 30], [18, 62, 92], light);
+      ctx.fillStyle = seaDeep;
+      ctx.fillRect(0, horizonY, w, h - horizonY);
+
+      // Couches de vagues (de l'horizon vers le premier plan)
+      const layers = 11;
+      for (let i = 0; i < layers; i++) {
+        const p = i / (layers - 1); // 0 = loin, 1 = proche
+        const baseY = horizonY + Math.pow(p, 1.35) * (h - horizonY + 30);
+        const amp = (4 + p * 26) * (0.35 + wind * 0.95);
+        const freq = lerp(0.018, 0.0055, p);
+        const speed = (0.7 + p * 1.4) * (i % 2 === 0 ? 1 : -0.85);
+
+        const bodyColor = lerpColor(
+          light < 0.5 ? [14, 34, 54] : [30, 88, 122],
+          light < 0.5 ? [6, 17, 28] : [11, 48, 74],
+          p
+        );
+
+        ctx.beginPath();
+        const step = Math.max(8, Math.floor(w / 90));
+        const pts = [];
+        for (let x = -step; x <= w + step; x += step) {
+          let y = baseY
+            + Math.sin(x * freq + t * speed + i * 1.3) * amp
+            + Math.sin(x * freq * 2.1 - t * speed * 0.7 + i) * (amp * 0.35);
+
+          // Interaction pointeur
+          for (const rp of ripples) {
+            const dx = x - rp.x;
+            const dy = baseY - rp.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 140) {
+              const decay = Math.exp(-rp.age * 2.2) * (1 - dist / 140);
+              y += Math.sin(dist * 0.09 - rp.age * 8) * 14 * rp.strength * decay;
+            }
+          }
+
+          pts.push([x, y]);
+          if (x === -step) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        ctx.lineTo(w + step, h + 20);
+        ctx.lineTo(-step, h + 20);
+        ctx.closePath();
+        ctx.fillStyle = bodyColor;
+        ctx.fill();
+
+        // Écume / crête lumineuse selon le vent et les reflets centraux
+        ctx.beginPath();
+        for (let k = 0; k < pts.length; k++) {
+          const [x, y] = pts[k];
+          if (k === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        const foamAlpha = (0.08 + wind * 0.28) * (0.35 + p * 0.65);
+        ctx.strokeStyle = `rgba(220, 242, 252, ${foamAlpha.toFixed(3)})`;
+        ctx.lineWidth = 1 + p * 1.6;
+        ctx.stroke();
+
+        // Reflet du soleil/lune sur la crête centrale
+        const shimmerWidth = 60 + p * 160;
+        const gradRef = ctx.createLinearGradient(orbX - shimmerWidth, 0, orbX + shimmerWidth, 0);
+        gradRef.addColorStop(0, "rgba(255,255,255,0)");
+        gradRef.addColorStop(0.5, `rgba(255, 244, 214, ${(0.08 + light * 0.16).toFixed(3)})`);
+        gradRef.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.strokeStyle = gradRef;
+        ctx.lineWidth = 1.5 + p * 2;
+        ctx.stroke();
+      }
+
+      // Vieillissement des ondes interactives
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        ripples[i].age += dt;
+        if (ripples[i].age > 2.2) ripples.splice(i, 1);
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>
