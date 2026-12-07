@@ -137,10 +137,19 @@
       card.appendChild(ch);
 
       if (it.is_page) {
+        card.classList.add("beacon-card-page");
+        const f = document.createElement("iframe");
+        f.className = "depot-page-frame";
+        f.src = it.path;
+        f.title = it.name || it.filename;
+        f.loading = "lazy";
+        card.appendChild(f);
         const a = document.createElement("a");
         a.className = "depot-page-link";
         a.href = it.path;
-        a.textContent = "Ouvrir la page autonome →";
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = "Ouvrir en plein écran →";
         card.appendChild(a);
       } else {
         const body = document.createElement("div");

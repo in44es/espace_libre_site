@@ -498,8 +498,8 @@ a:hover {
 
 .depots-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
 }
 
 .depot-image-card {
@@ -514,9 +514,22 @@ a:hover {
 .depot-image-card img {
   display: block;
   width: 100%;
-  height: 200px;
+  height: auto;
+  max-height: 520px;
   object-fit: contain;
   background: var(--bg-code);
+}
+.beacon-card-page {
+  grid-column: 1 / -1;
+}
+.depot-page-frame {
+  display: block;
+  width: 100%;
+  height: 540px;
+  margin-top: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #040812;
 }
 
 .depot-image-caption {
