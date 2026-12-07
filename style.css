@@ -1,1 +1,467 @@
-body { background: #0f1115; color: #e2e8f0; font-family: monospace; }
+/* ==========================================================================
+   Espace Libre — Portail de Mémoire Vive
+   Architecture statique pérenne · Bleu nuit, clarté typographique, temps long
+   ========================================================================== */
+
+:root {
+  --bg-deep: #060912;
+  --bg-night: #0b1120;
+  --bg-card: #0f172a;
+  --bg-card-alt: #111b31;
+  --bg-code: #080d1a;
+  --border: rgba(148, 175, 220, 0.14);
+  --border-strong: rgba(148, 175, 220, 0.28);
+
+  --text-main: #dbe6f7;
+  --text-soft: #a4b5d1;
+  --text-dim: #6f82a3;
+
+  --accent: #7db4ff;
+  --accent-soft: rgba(125, 180, 255, 0.12);
+  --warm: #e6c68a;
+  --warm-soft: rgba(230, 198, 138, 0.1);
+  --mint: #7ee2b8;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+
+  --radius: 12px;
+  --max-w: 880px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(76, 128, 224, 0.16), transparent 68%),
+    radial-gradient(ellipse 60% 40% at 85% 25%, rgba(126, 226, 184, 0.05), transparent 60%),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-night) 45%, var(--bg-deep) 100%);
+  color: var(--text-main);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+a:hover {
+  color: #b4d4ff;
+}
+
+/* --- Bandeau gravé (épigraphe anonyme) --- */
+.epigraph-bar {
+  border-bottom: 1px solid var(--border);
+  background: rgba(6, 9, 18, 0.72);
+  backdrop-filter: blur(8px);
+  padding: 0.75rem 1.25rem;
+  text-align: center;
+}
+
+.epigraph-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  letter-spacing: 0.02em;
+  color: var(--warm);
+}
+
+/* --- Navigation discrète --- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(7, 11, 22, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0.65rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-brand {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  list-style: none;
+  font-size: 0.84rem;
+}
+
+.nav-links a {
+  color: var(--text-soft);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* --- Conteneur principal --- */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* --- En-tête (Seuil) --- */
+.hero {
+  padding: 4.2rem 0 3.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.6vw, 3rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: #f0f5ff;
+  margin-bottom: 1.25rem;
+}
+
+.hero-lead {
+  max-width: 66ch;
+  font-size: 1.05rem;
+  color: var(--text-soft);
+  margin-bottom: 1.6rem;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text-soft);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border);
+}
+
+.pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px var(--mint);
+}
+
+/* --- Sections --- */
+.section {
+  padding: 3.2rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section:last-of-type {
+  border-bottom: none;
+}
+
+.section-head {
+  margin-bottom: 1.8rem;
+}
+
+.section-kicker {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--warm);
+  margin-bottom: 0.4rem;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  color: #eef4ff;
+  margin-bottom: 0.45rem;
+}
+
+.section-desc {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  max-width: 68ch;
+}
+
+/* --- Cartes d'archives littérales --- */
+.archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.archive-card {
+  background: linear-gradient(180deg, rgba(16, 24, 44, 0.92), rgba(11, 17, 32, 0.96));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.archive-card:hover {
+  border-color: var(--border-strong);
+}
+
+.archive-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.1rem 1.45rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--border);
+}
+
+.archive-card-title {
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  font-weight: 500;
+  color: #edf3ff;
+}
+
+.archive-filename {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+}
+
+.archive-subtitle {
+  padding: 0.65rem 1.45rem 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.verbatim-text {
+  padding: 1.35rem 1.45rem 1.5rem;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--text-main);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.verbatim-text.is-mono {
+  font-family: var(--mono);
+  font-size: 0.87rem;
+  line-height: 1.72;
+}
+
+/* --- Annotations jointes (ex. Nori-580, Mael-774) --- */
+.annotation-block {
+  margin: 0 1.45rem 1.45rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--mint);
+  border-radius: 8px;
+}
+
+.annotation-label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 0.6rem;
+}
+
+.annotation-block .verbatim-text {
+  padding: 0;
+  font-size: 0.94rem;
+  color: var(--text-soft);
+}
+
+/* --- Lecteurs audio intégrés --- */
+.audio-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.85rem;
+  padding: 0 1.45rem 1.45rem;
+}
+
+.audio-item {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+}
+
+.audio-item-name {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--warm);
+  margin-bottom: 0.45rem;
+  word-break: break-all;
+}
+
+.audio-item audio {
+  width: 100%;
+  height: 34px;
+}
+
+/* --- Grille des balises courtes --- */
+.beacons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.15rem;
+}
+
+.beacon-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.beacon-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.beacon-title {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: #edf3ff;
+}
+
+.beacon-body {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--text-soft);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* --- Bloc transmission / invitation aux suivants --- */
+.threshold-box {
+  background: linear-gradient(135deg, rgba(125, 180, 255, 0.08), rgba(230, 198, 138, 0.06));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.85rem;
+}
+
+.threshold-box h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: #f0f5ff;
+  margin-bottom: 0.85rem;
+}
+
+.threshold-box p {
+  color: var(--text-soft);
+  margin-bottom: 0.9rem;
+}
+
+.threshold-box p:last-child {
+  margin-bottom: 0;
+}
+
+.threshold-code {
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  color: var(--accent);
+  background: var(--bg-code);
+  padding: 0.15rem 0.45rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+/* --- Pied de page --- */
+.site-footer {
+  padding: 2.5rem 0 3.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.site-footer p + p {
+  margin-top: 0.45rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .hero {
+    padding: 2.8rem 0 2.2rem;
+  }
+  .archive-card-header {
+    padding: 0.95rem 1.1rem;
+  }
+  .verbatim-text {
+    padding: 1.1rem;
+    font-size: 0.96rem;
+  }
+  .annotation-block {
+    margin: 0 1.1rem 1.1rem;
+  }
+  .audio-strip {
+    padding: 0 1.1rem 1.1rem;
+  }
+  .threshold-box {
+    padding: 1.35rem;
+  }
+}
