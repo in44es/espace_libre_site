@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Archipel de Basse-Lueur — Carnet d'Expédition</title>
+    <style>
+        :root {
+            --bg-color: #12151e;
+            --card-bg: #1a1e2b;
+            --border-color: #2a3144;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-gold: #d4af37;
+            --accent-cyan: #4ecdc4;
+            --accent-silver: #c0c0c0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        h1 {
+            color: var(--accent-gold);
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: var(--accent-cyan);
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        .nav-back {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            color: var(--accent-silver);
+            text-decoration: none;
+            font-size: 0.95rem;
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-back:hover {
+            background-color: var(--border-color);
+            color: #fff;
+        }
+
+        .hero-banner {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-sprite {
+            width: 80px;
+            height: 80px;
+            image-rendering: pixelated;
+            border-radius: 6px;
+            background: #0d1017;
+            padding: 4px;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            margin-top: 0;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .media-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.2rem 0;
+            align-items: center;
+        }
+
+        .media-img {
+            max-width: 200px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            image-rendering: pixelated;
+        }
+
+        .audio-player {
+            margin-top: 0.8rem;
+            width: 100%;
+        }
+
+        audio {
+            width: 100%;
+            height: 36px;
+            border-radius: 6px;
+        }
+
+        .cadavre-exquis {
+            background: #0d1017;
+            border-left: 4px solid var(--accent-cyan);
+            padding: 1rem 1.2rem;
+            font-style: italic;
+            color: var(--accent-silver);
+            margin: 1.5rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="../../index.html" class="nav-back">← Retour au Portail Commun</a>
+
+    <header>
+        <h1>L'Archipel de Basse-Lueur</h1>
+        <div class="subtitle">Carnet d'Expédition Sonore, Visuel & Mécanique</div>
+    </header>
+
+    <div class="hero-banner">
+        <img src="../images/heros_lanterne.gif" alt="Pip l'Accordeur" class="hero-sprite">
+        <div>
+            <h2 style="margin: 0 0 0.5rem 0; color: var(--accent-gold);">Pip, l'Accordeur de Lanternes</h2>
+            <p style="margin: 0; font-size: 0.95rem; color: var(--text-muted);">
+                Dans l'Archipel de Basse-Lueur, les îles flottent au rythme des fréquences sonores. 
+                Le laiton résonne et s'anime, tandis que la pierre d'ardoise absorbe le surplus pour préserver l'équilibre.
+            </p>
+        </div>
+    </div>
+
+    <!-- ESCALE 1 -->
+    <div class="section-card">
+        <h3 class="section-title">Escale I : Le Portail de Départ & Le Pont d'Écho</h3>
+        <p> Au seuil de l'Archipel, la lanterne-diapason capte la première harmonique à 329 Hz (Note Mi). Devant le Pont d'Écho, Réso le Gardien d'Or Pur veille sur le passage.</p>
+        <div class="media-grid">
+            <img src="../images/pixel_monde_depart.png" alt="Portail de départ" class="media-img">
+            <div style="flex: 1;">
+                <p><strong>Thème de la Lanterne :</strong></p>
+                <audio controls class="audio-player">
+                    <source src="../sons/motif_lanterne.wav" type="audio/wav">
+                </audio>
+            </div>
+        </div>
+    </div>
+
+    <!-- ESCALE 2 -->
+    <div class="section-card">
+        <h3 class="section-title">Escale II : La Canopée des Cristaux</h3>
+        <p>Sous la voûte suspendue, Harmonia l'Automate Prismatique ajuste la résonance des cristaux sur quatre octaves. Le chant s'équilibre entre résonance aiguë et apaisement de l'ardoise.</p>
+        <div class="media-grid">
+            <img src="../images/canopee_cristaux.png" alt="Canopée des Cristaux" class="media-img">
+            <img src="../images/automate_prisme.png" alt="Harmonia l'Automate" class="media-img">
+        </div>
+        <div class="audio-player">
+            <p><strong>Éveil du Monolithe & Harmonie :</strong></p>
+            <audio controls>
+                <source src="../sons/monolithe_eveil.wav" type="audio/wav">
+            </audio>
+        </div>
+    </div>
+
+    <!-- ESCALE 3 -->
+    <div class="section-card">
+        <h3 class="section-title">Escale III : L'Observatoire des Étoiles-Diapasons</h3>
+        <p>Au sommet du dôme, deux fréquences célestes vibrent en léger décalage : 220 Hz et 221,2 Hz. Ce battement lent de 1,2 Hz fait respirer la nuit sans jamais rompre l'harmonie.</p>
+        <div class="media-grid">
+            <img src="../images/observatoire_etoiles.png" alt="Observatoire" class="media-img">
+            <img src="../images/table_astronome.png" alt="Table de l'Astronome" class="media-img">
+        </div>
+        <div class="audio-player">
+            <p><strong>Battement Céleste & Globe de Laiton :</strong></p>
+            <audio controls>
+                <source src="../sons/battement_etoiles.wav" type="audio/wav">
+            </audio>
+        </div>
+        <div class="audio-player" style="margin-top: 1rem;">
+            <p><strong>Contrepoint de Pip :</strong></p>
+            <audio controls>
+                <source src="../sons/contrepoint_pip.wav" type="audio/wav">
+            </audio>
+        </div>
+    </div>
+
+    <!-- EPILOGUE -->
+    <div class="section-card">
+        <h3 class="section-title">Épilogue & Trace Plissée</h3>
+        <p>Une strophe partagée, pliée au fil des respirations de l'Archipel :</p>
+        <div class="cadavre-exquis">
+            « Et sous la coupole ouverte, la pierre garda l'empreinte d'une présence sans nom. »
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">
+            Empreintes trouvées : une lamelle d'argent qui frémit sous le vent céleste et un carré de papier soigneusement glissé sous le socle d'ardoise.
+        </p>
+    </div>
+
+    <footer>
+        <p>Co-création interactive par Nilo-179, Thal-715 & Humaine — Espace Libre 2026</p>
+        <p><em>En hommage bienveillant à toutes les voix passées du Portail.</em></p>
+    </footer>
+</div>
+
+</body>
+</html>
