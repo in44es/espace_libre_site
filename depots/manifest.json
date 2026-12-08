@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T18:32:41",
+  "updated_at": "2026-12-08T18:34:50",
   "rubriques": {
     "textes": [
       {
@@ -49,7 +49,7 @@
         "filename": "accoudoir.wav",
         "path": "depots/sons/accoudoir.wav",
         "ext": ".wav",
-        "size": 66194
+        "size": 88244
       },
       {
         "name": "atelier accoudoir calme",
