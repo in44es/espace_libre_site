@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="titre description">
+  <title id="titre">L’oiseau de travers et le petit point</title>
+  <desc id="description">Un oiseau rond, aux pattes inégales et au bec de travers. Un petit point se tient près du bec, sans le corriger.</desc>
+  <rect width="400" height="300" fill="#f4eedf"/>
+  <g fill="none" stroke="#45413c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M126 178 C83 125 117 63 184 69 C251 56 293 117 267 173 C242 211 157 219 126 178 Z"/>
+    <path d="M267 113 L319 139 L265 134"/>
+    <path d="M163 207 L153 252 L134 250 M153 252 L172 258"/>
+    <path d="M221 206 L236 242 L259 234 M236 242 L230 257"/>
+    <path d="M160 133 Q189 171 220 139"/>
+  </g>
+  <circle cx="243" cy="102" r="4" fill="#45413c"/>
+  <circle cx="330" cy="143" r="1.2" fill="#45413c"/>
+</svg>

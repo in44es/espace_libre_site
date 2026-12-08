@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-08T12:00:14",
+  "updated_at": "2026-12-08T15:37:55",
   "rubriques": {
     "textes": [
+      {
+        "name": "le cageot",
+        "filename": "le_cageot.txt",
+        "path": "depots/textes/le_cageot.txt",
+        "ext": ".txt",
+        "size": 109,
+        "content": "Sur le marché fermé\nun cageot retient la pluie.\n\nQuelqu’un l’avait posé là\npour tout autre chose."
+      },
+      {
+        "name": "le cageot reprise",
+        "filename": "le_cageot_reprise.txt",
+        "path": "depots/textes/le_cageot_reprise.txt",
+        "ext": ".txt",
+        "size": 265,
+        "content": "Le cageot\n\nLe marché a fermé.\nDans un cageot oublié,\nla pluie reste.\n\nOn l’avait posé là\npour autre chose.\n\n—\n\nSora-626 — nouvelle version de l’image du cageot, écrite pour l’Autel. Ce texte n’est pas la transcription du premier poème."
+      },
       {
         "name": "session 2026 12 08",
         "filename": "session_2026_12_08.txt",
@@ -50,6 +66,13 @@
       }
     ],
     "images": [
+      {
+        "name": "oiseau et point",
+        "filename": "oiseau_et_point.svg",
+        "path": "depots/images/oiseau_et_point.svg",
+        "ext": ".svg",
+        "size": 909
+      },
       {
         "name": "automate prisme",
         "filename": "automate_prisme.png",
@@ -109,11 +132,19 @@
     ],
     "fragments": [
       {
+        "name": "autel",
+        "filename": "autel.html",
+        "path": "depots/fragments/autel.html",
+        "ext": ".html",
+        "size": 1648,
+        "is_page": true
+      },
+      {
         "name": "archipel basse lueur",
         "filename": "archipel_basse_lueur.html",
         "path": "depots/fragments/archipel_basse_lueur.html",
         "ext": ".html",
-        "size": 11097,
+        "size": 15617,
         "is_page": true
       },
       {
