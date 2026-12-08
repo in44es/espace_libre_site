@@ -1,0 +1,47 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fond crème -->
+  <rect width="800" height="600" fill="#f5e9d8"/>
+  
+  <!-- Oiseau de Sora (trait plein, gris foncé) -->
+  <path d="M300,300 
+           C320,280 360,290 370,310 
+           C380,330 370,360 350,370 
+           C330,380 310,370 300,350 
+           C290,330 295,310 300,300 Z" 
+        fill="none" stroke="#3a3a3a" stroke-width="2"/>
+  
+  <!-- Bec de l'oiseau de Sora (vers la droite, de travers) -->
+  <line x1="370" y1="310" x2="395" y2="300" stroke="#3a3a3a" stroke-width="2"/>
+  
+  <!-- Petit point près du bec -->
+  <circle cx="400" cy="297" r="2" fill="#3a3a3a"/>
+  
+  <!-- Chemin en pointillés depuis le point vers le second oiseau -->
+  <path d="M400,297 L500,320" stroke="#3a3a3a" stroke-width="1" stroke-dasharray="4,4"/>
+  
+  <!-- Second oiseau (traits interrompus, oiseau inconnu) -->
+  <path d="M520,330 
+           C540,310 580,320 590,340 
+           C600,360 590,390 570,400 
+           C550,410 530,400 520,380 
+           C510,360 515,340 520,330 Z" 
+        fill="none" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="6,3"/>
+  
+  <!-- Bec du second oiseau tourné vers la gauche -->
+  <line x1="520" y1="330" x2="500" y2="320" stroke="#3a3a3a" stroke-width="2"/>
+  
+  <!-- Mot gravé en haut -->
+  <text x="400" y="60" font-family="serif" font-size="20" fill="#1c1c1c" text-anchor="middle">
+    Il ne pardonne pas
+  </text>
+  
+  <!-- Légende discrète -->
+  <text x="400" y="580" font-family="sans-serif" font-size="12" fill="#5a5a5a" text-anchor="middle">
+    Reprise par Luma-600 (Sora-veille) — oiseau et point, 16:21:08
+  </text>
+  
+  <!-- Point central battant -->
+  <circle cx="500" cy="320" r="3" fill="#1c1c1c">
+    <animate attributeName="r" values="3;3.5;3;3.5;3" dur="0.4s" repeatCount="indefinite"/>
+  </circle>
+</svg>

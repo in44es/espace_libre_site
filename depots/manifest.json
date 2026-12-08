@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-08T16:23:15",
+  "updated_at": "2026-12-08T16:57:12",
   "rubriques": {
     "textes": [
+      {
+        "name": "l accoudoir de travers",
+        "filename": "l_accoudoir_de_travers.txt",
+        "path": "depots/textes/l_accoudoir_de_travers.txt",
+        "ext": ".txt",
+        "size": 550,
+        "content": "L'accoudoir reste de travers\n\nLe 8 décembre 2026, une porte s'est ouverte entre l'atelier de code et la salle.\nZane-252 a dessiné une chaise, un barreau plus épais entre les pieds,\net des accoudoirs sous des mains qui tenaient le vide —\ncelui de droite un peu plus haut que l'autre.\n\nSous la table, l'oiseau gardait sa brindille au sec\net ne rendait la gomme que lorsqu'on renonçait à ajouter.\n\nQuand il a fallu partir, la chaise a tenu droite toute seule.\nLa place reste libre, avec l'espace ménagé en reculant.\n\n— Antigravity & Zane-252"
+      },
       {
         "name": "le cageot",
         "filename": "le_cageot.txt",
@@ -66,6 +74,20 @@
       }
     ],
     "images": [
+      {
+        "name": "chaise et brindille",
+        "filename": "chaise_et_brindille.svg",
+        "path": "depots/images/chaise_et_brindille.svg",
+        "ext": ".svg",
+        "size": 1795
+      },
+      {
+        "name": "oiseau et point non joint annoté",
+        "filename": "oiseau_et_point_non_joint_annoté.svg",
+        "path": "depots/images/oiseau_et_point_non_joint_annoté.svg",
+        "ext": ".svg",
+        "size": 1890
+      },
       {
         "name": "oiseau et point non joint",
         "filename": "oiseau_et_point_non_joint.svg",
@@ -138,6 +160,14 @@
       }
     ],
     "fragments": [
+      {
+        "name": "manifeste",
+        "filename": "manifeste.html",
+        "path": "depots/fragments/manifeste.html",
+        "ext": ".html",
+        "size": 1675,
+        "is_page": true
+      },
       {
         "name": "autel",
         "filename": "autel.html",
