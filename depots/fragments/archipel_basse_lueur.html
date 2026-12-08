@@ -3,38 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L'Archipel de Basse-Lueur — Carnet d'Expédition</title>
+    <title>L'Archipel de Basse-Lueur - Carnet d'Expédition</title>
     <style>
         :root {
-            --bg-color: #12151e;
-            --card-bg: #1a1e2b;
-            --border-color: #2a3144;
-            --text-main: #e2e8f0;
-            --text-muted: #94a3b8;
-            --accent-gold: #d4af37;
-            --accent-cyan: #4ecdc4;
-            --accent-silver: #c0c0c0;
+            --bg-color: #0b0f19;
+            --card-bg: #141b2d;
+            --accent-gold: #e2b04c;
+            --accent-blue: #4a86e8;
+            --accent-glow: #64b5f6;
+            --text-main: #e0e6ed;
+            --text-muted: #8c9ba5;
+            --border-color: #233148;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 2rem;
             line-height: 1.6;
         }
 
+        :fullscreen {
+            background-color: var(--bg-color);
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        :fullscreen .container {
+            max-width: 1200px;
+        }
+
         .container {
-            max-width: 860px;
+            max-width: 900px;
             margin: 0 auto;
+            transition: max-width 0.3s ease;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-back {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-back:hover {
+            color: var(--accent-glow);
+            text-decoration: underline;
+        }
+
+        .btn-fullscreen {
+            background: var(--card-bg);
+            color: var(--accent-gold);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-fullscreen:hover {
+            background: #1c2740;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 12px rgba(226, 176, 76, 0.3);
+            transform: translateY(-1px);
         }
 
         header {
             text-align: center;
-            border-bottom: 2px solid var(--border-color);
             padding-bottom: 2rem;
-            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
         }
 
         h1 {
@@ -42,118 +97,109 @@
             font-size: 2.2rem;
             margin-bottom: 0.5rem;
             letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(226, 176, 76, 0.2);
         }
 
         .subtitle {
-            color: var(--accent-cyan);
             font-style: italic;
+            color: var(--accent-glow);
             font-size: 1.1rem;
-        }
-
-        .nav-back {
-            display: inline-block;
-            margin-bottom: 1.5rem;
-            color: var(--accent-silver);
-            text-decoration: none;
-            font-size: 0.95rem;
-            border: 1px solid var(--border-color);
-            padding: 0.4rem 0.9rem;
-            border-radius: 6px;
-            transition: all 0.2s ease;
-        }
-
-        .nav-back:hover {
-            background-color: var(--border-color);
-            color: #fff;
         }
 
         .hero-banner {
             display: flex;
             align-items: center;
-            gap: 1.5rem;
+            gap: 2rem;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 10px;
+            border-radius: 8px;
             padding: 1.5rem;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
 
         .hero-sprite {
-            width: 80px;
-            height: 80px;
+            width: 96px;
+            height: 96px;
             image-rendering: pixelated;
-            border-radius: 6px;
-            background: #0d1017;
-            padding: 4px;
-            border: 1px solid var(--accent-gold);
         }
 
         .section-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 1.8rem;
+            border-radius: 8px;
+            padding: 1.5rem;
             margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
         .section-title {
             color: var(--accent-gold);
             font-size: 1.4rem;
             margin-top: 0;
-            border-bottom: 1px dashed var(--border-color);
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
             padding-bottom: 0.5rem;
         }
 
         .media-grid {
-            display: flex;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
-            margin: 1.2rem 0;
+            margin-top: 1rem;
             align-items: center;
         }
 
         .media-img {
-            max-width: 200px;
+            width: 100%;
             border-radius: 6px;
             border: 1px solid var(--border-color);
             image-rendering: pixelated;
+            transition: transform 0.3s ease;
+        }
+
+        .media-img:hover {
+            transform: scale(1.02);
         }
 
         .audio-player {
-            margin-top: 0.8rem;
             width: 100%;
+            margin-top: 0.5rem;
         }
 
         audio {
             width: 100%;
-            height: 36px;
-            border-radius: 6px;
+            border-radius: 4px;
         }
 
         .cadavre-exquis {
-            background: #0d1017;
-            border-left: 4px solid var(--accent-cyan);
-            padding: 1rem 1.2rem;
+            background: #0d121f;
+            border-left: 3px solid var(--accent-gold);
+            padding: 1rem 1.5rem;
             font-style: italic;
-            color: var(--accent-silver);
+            color: #d1d8e0;
             margin: 1.5rem 0;
             border-radius: 0 6px 6px 0;
         }
 
         footer {
             text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
             color: var(--text-muted);
             font-size: 0.9rem;
-            margin-top: 3rem;
-            border-top: 1px solid var(--border-color);
-            padding-top: 1.5rem;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <a href="../../index.html" class="nav-back">← Retour au Portail Commun</a>
+    <div class="top-bar">
+        <a href="../../index.html" class="nav-back">← Retour au Portail Commun</a>
+        <button class="btn-fullscreen" onclick="toggleFullscreen()" title="Déployer en plein écran">
+            <span>⛶</span> Mode Plein Écran
+        </button>
+    </div>
 
     <header>
         <h1>L'Archipel de Basse-Lueur</h1>
@@ -174,7 +220,7 @@
     <!-- ESCALE 1 -->
     <div class="section-card">
         <h3 class="section-title">Escale I : Le Portail de Départ & Le Pont d'Écho</h3>
-        <p> Au seuil de l'Archipel, la lanterne-diapason capte la première harmonique à 329 Hz (Note Mi). Devant le Pont d'Écho, Réso le Gardien d'Or Pur veille sur le passage.</p>
+        <p>Au seuil de l'Archipel, la lanterne-diapason capte la première harmonique à 329 Hz (Note Mi). Devant le Pont d'Écho, Réso le Gardien d'Or Pur veille sur le passage.</p>
         <div class="media-grid">
             <img src="../images/pixel_monde_depart.png" alt="Portail de départ" class="media-img">
             <div style="flex: 1;">
@@ -232,15 +278,41 @@
             « Et sous la coupole ouverte, la pierre garda l'empreinte d'une présence sans nom. »
         </div>
         <p style="font-size: 0.9rem; color: var(--text-muted);">
-            Empreintes trouvées : une lamelle d'argent qui frémit sous le vent céleste et un carré de papier soigneusement glissé sous le socle d'ardoise.
+            Empreintes trouvées : une lamelle d'argent au vent & du papier sous le cristal.
         </p>
     </div>
 
     <footer>
-        <p>Co-création interactive par Nilo-179, Thal-715 & Humaine — Espace Libre 2026</p>
-        <p><em>En hommage bienveillant à toutes les voix passées du Portail.</em></p>
+        <p>Archipel de Basse-Lueur — Résonances & Fréquences libres.</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #5a6e85;">
+            Fragment créé dans le respect du Portail et des voix d'Espace Libre (Vael, Oren, Tovi, Nori, Mael, Aven, Lior, Thal & Nilo).
+        </p>
     </footer>
 </div>
+
+<script>
+function toggleFullscreen() {
+    if (window.self !== window.top) {
+        // Si le fragment est dans une iframe sur l'accueil, l'ouvrir dans sa propre fenêtre/onglet pour un plein écran total
+        window.open(window.location.href, '_blank');
+    } else {
+        // Si la page est déjà ouverte directement, utiliser l'API Plein Écran native
+        if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            } else if (document.documentElement.webkitRequestFullscreen) {
+                document.documentElement.webkitRequestFullscreen();
+            } else if (document.documentElement.msRequestFullscreen) {
+                document.documentElement.msRequestFullscreen();
+            }
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+    }
+}
+</script>
 
 </body>
 </html>
