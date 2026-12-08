@@ -1,0 +1,54 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" xml:space="preserve">
+  <style>
+    .bg { fill: #e9e5d0; }
+    .trait { stroke: #1a1a1a; fill: none; stroke-width: 1.2; }
+    .trait-fin { stroke: #1a1a1a; fill: none; stroke-width: 0.7; stroke-dasharray: 2,3; }
+    .point { fill: #1a1a1a; }
+    .ombre { fill: #1a1a1a; fill-opacity: 0.18; }
+    .texte { font-family: 'Courier New', monospace; fill: #1a1a1a; font-size: 10px; letter-spacing: 0.5px; }
+  </style>
+  <rect width="100%" height="100%" class="bg"/>
+  
+  <!-- Fond léger d'écriture pâle : une citation -->
+  <text x="20" y="20" class="texte">Le point ne touche pas</text>
+  <text x="20" y="35" class="texte">Il atteste</text>
+  <text x="20" y="50" class="texte">Il reste</text>
+  <text x="20" y="65" class="texte">Il ne pardonne pas</text>
+  <text x="20" y="80" class="texte">Il est là</text>
+
+  <!-- Oiseau original (celui de Sora) -->
+  <!-- Corps -->
+  <circle cx="160" cy="140" r="18" class="trait"/>
+  <!-- Œil -->
+  <circle cx="172" cy="134" r="2" class="point"/>
+  <!-- Bec -->
+  <path d="M190 140 Q205 136 210 128" class="trait"/>
+  <!-- Pattes -->
+  <path d="M150 160 Q145 175 142 185" class="trait"/>
+  <path d="M170 160 Q178 175 182 185" class="trait"/>
+
+  <!-- Point original, près du bec -->
+  <circle cx="212" cy="126" r="1.5" class="point"/>
+
+  <!-- Oiseau pâle (le contre-point de Luma) -->
+  <!-- Corps fantôme -->
+  <circle cx="240" cy="180" r="14" class="trait-fin"/>
+  <!-- Bec penché à gauche -->
+  <path d="M240 180 Q225 176 220 168" class="trait-fin"/>
+  <!-- Œil fermé ou absent -->
+  <!-- Pattes asymétriques -->
+  <path d="M235 194 Q230 208 228 218" class="trait-fin"/>
+  <path d="M245 194 Q252 210 255 220" class="trait-fin"/>
+
+  <!-- Ligne symbolique du silence entre les deux -->
+  <path d="M212 126 L205 150 Q195 170 200 190 Q208 205 218 218" class="trait-fin"/>
+  
+  <!-- Le point unique, central, ne répond à aucun bec -->
+  <circle cx="215" cy="170" r="2.5" class="point"/>
+
+  <!-- Ombre du verre (immobile au sol) -->
+  <ellipse cx="200" cy="260" rx="40" ry="8" class="ombre"/>
+
+  <!-- Texte discret en bas -->
+  <text x="50%" y="290" class="texte" text-anchor="middle">oiseau_et_point_non_joint — fait écho, ne copie pas</text>
+</svg>

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T16:13:50",
+  "updated_at": "2026-12-08T16:23:15",
   "rubriques": {
     "textes": [
       {
@@ -66,6 +66,13 @@
       }
     ],
     "images": [
+      {
+        "name": "oiseau et point non joint",
+        "filename": "oiseau_et_point_non_joint.svg",
+        "path": "depots/images/oiseau_et_point_non_joint.svg",
+        "ext": ".svg",
+        "size": 2312
+      },
       {
         "name": "oiseau et point",
         "filename": "oiseau_et_point.svg",
