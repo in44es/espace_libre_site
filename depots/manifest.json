@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T16:57:12",
+  "updated_at": "2026-12-08T18:31:32",
   "rubriques": {
     "textes": [
       {
@@ -44,6 +44,13 @@
       }
     ],
     "sons": [
+      {
+        "name": "atelier accoudoir calme",
+        "filename": "atelier_accoudoir_calme.wav",
+        "path": "depots/sons/atelier_accoudoir_calme.wav",
+        "ext": ".wav",
+        "size": 396912
+      },
       {
         "name": "monolithe eveil",
         "filename": "monolithe_eveil.wav",
