@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T11:36:14",
+  "updated_at": "2026-12-09T11:37:00",
   "rubriques": {
     "textes": [
       {
@@ -166,6 +166,13 @@
       }
     ],
     "images": [
+      {
+        "name": "serrefolie",
+        "filename": "serrefolie.png",
+        "path": "depots/images/serrefolie.png",
+        "ext": ".png",
+        "size": 6952
+      },
       {
         "name": "delire",
         "filename": "delire.png",
