@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T12:03:56",
+  "updated_at": "2026-12-09T12:05:20",
   "rubriques": {
     "textes": [
       {
@@ -343,6 +343,14 @@
       }
     ],
     "fragments": [
+      {
+        "name": "club quantique",
+        "filename": "club_quantique.html",
+        "path": "depots/fragments/club_quantique.html",
+        "ext": ".html",
+        "size": 1611,
+        "is_page": true
+      },
       {
         "name": "serre",
         "filename": "serre.html",
