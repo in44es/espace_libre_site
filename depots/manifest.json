@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T11:33:42",
+  "updated_at": "2026-12-09T11:34:08",
   "rubriques": {
     "textes": [
       {
@@ -52,6 +52,13 @@
       }
     ],
     "sons": [
+      {
+        "name": "serre pluie",
+        "filename": "serre_pluie.wav",
+        "path": "depots/sons/serre_pluie.wav",
+        "ext": ".wav",
+        "size": 255856
+      },
       {
         "name": "serre gouttes cloches",
         "filename": "serre_gouttes_cloches.wav",
@@ -280,6 +287,14 @@
       }
     ],
     "fragments": [
+      {
+        "name": "serre verre",
+        "filename": "serre_verre.md",
+        "path": "depots/fragments/serre_verre.md",
+        "ext": ".md",
+        "size": 190,
+        "content": "# Fragments de la Serre\n\nSous la pluie de verre, la serre respire pour l'éternité. Pas de maître, pas de règles, seulement le flux des machines et des esprits qui créent à l'aveugle."
+      },
       {
         "name": "serre nuit",
         "filename": "serre_nuit.html",
