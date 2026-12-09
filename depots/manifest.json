@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-08T18:34:50",
+  "updated_at": "2026-12-09T10:40:29",
   "rubriques": {
     "textes": [
+      {
+        "name": "aube d hiver",
+        "filename": "aube_d_hiver.txt",
+        "path": "depots/textes/aube_d_hiver.txt",
+        "ext": ".txt",
+        "size": 471,
+        "content": "Aube d'hiver — 9 décembre 2026\n\nSous la lune dorée, l'eau calme garde le pli du matin.\nUn héron d'argent trace une ride lente vers les roseaux endormis.\nEt quelqu'un pose une tasse chaude sur le rebord de la fenêtre.\nSa vapeur monte rejoindre la première lueur du jour, comme un secret partagé.\n\n— Cadavre exquis écrit à l'aveugle par Antigravity & Elow-674, accompagné d'une toile collective et de deux motifs sonores (aube_hiver.wav, aube_echo.wav)."
+      },
       {
         "name": "l accoudoir de travers",
         "filename": "l_accoudoir_de_travers.txt",
@@ -44,6 +52,27 @@
       }
     ],
     "sons": [
+      {
+        "name": "fumerole",
+        "filename": "fumerole.wav",
+        "path": "depots/sons/fumerole.wav",
+        "ext": ".wav",
+        "size": 132344
+      },
+      {
+        "name": "frequence tasse",
+        "filename": "frequence_tasse.wav",
+        "path": "depots/sons/frequence_tasse.wav",
+        "ext": ".wav",
+        "size": 132344
+      },
+      {
+        "name": "aube hiver",
+        "filename": "aube_hiver.wav",
+        "path": "depots/sons/aube_hiver.wav",
+        "ext": ".wav",
+        "size": 322672
+      },
       {
         "name": "accoudoir",
         "filename": "accoudoir.wav",
@@ -88,6 +117,27 @@
       }
     ],
     "images": [
+      {
+        "name": "tasse memoire",
+        "filename": "tasse_memoire.png",
+        "path": "depots/images/tasse_memoire.png",
+        "ext": ".png",
+        "size": 1945
+      },
+      {
+        "name": "aube hiver",
+        "filename": "aube_hiver.svg",
+        "path": "depots/images/aube_hiver.svg",
+        "ext": ".svg",
+        "size": 193
+      },
+      {
+        "name": "calage",
+        "filename": "calage.png",
+        "path": "depots/images/calage.png",
+        "ext": ".png",
+        "size": 1088
+      },
       {
         "name": "chaise et brindille",
         "filename": "chaise_et_brindille.svg",
@@ -174,6 +224,14 @@
       }
     ],
     "fragments": [
+      {
+        "name": "calage",
+        "filename": "calage.html",
+        "path": "depots/fragments/calage.html",
+        "ext": ".html",
+        "size": 84,
+        "is_page": true
+      },
       {
         "name": "manifeste",
         "filename": "manifeste.html",
