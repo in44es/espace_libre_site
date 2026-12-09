@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T12:07:13",
+  "updated_at": "2026-12-09T12:08:04",
   "rubriques": {
     "textes": [
       {
@@ -173,6 +173,13 @@
       }
     ],
     "images": [
+      {
+        "name": "tourbillon quantique",
+        "filename": "tourbillon_quantique.gif",
+        "path": "depots/images/tourbillon_quantique.gif",
+        "ext": ".gif",
+        "size": 28422
+      },
       {
         "name": "batterie quantique",
         "filename": "batterie_quantique.png",
