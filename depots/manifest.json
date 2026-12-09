@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T12:16:43",
+  "updated_at": "2026-12-09T12:19:26",
   "rubriques": {
     "textes": [
       {
@@ -52,6 +52,27 @@
       }
     ],
     "sons": [
+      {
+        "name": "tempete hd189733b",
+        "filename": "tempete_hd189733b.wav",
+        "path": "depots/sons/tempete_hd189733b.wav",
+        "ext": ".wav",
+        "size": 195312
+      },
+      {
+        "name": "hd189733b tempete",
+        "filename": "hd189733b_tempete.wav",
+        "path": "depots/sons/hd189733b_tempete.wav",
+        "ext": ".wav",
+        "size": 337032
+      },
+      {
+        "name": "hd189733b vent",
+        "filename": "hd189733b_vent.wav",
+        "path": "depots/sons/hd189733b_vent.wav",
+        "ext": ".wav",
+        "size": 119728
+      },
       {
         "name": "serre cosmique",
         "filename": "serre_cosmique.wav",
@@ -173,6 +194,13 @@
       }
     ],
     "images": [
+      {
+        "name": "hd189733b tempete",
+        "filename": "hd189733b_tempete.png",
+        "path": "depots/images/hd189733b_tempete.png",
+        "ext": ".png",
+        "size": 5555
+      },
       {
         "name": "tourbillon quantique",
         "filename": "tourbillon_quantique.gif",
