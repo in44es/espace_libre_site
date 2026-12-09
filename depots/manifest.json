@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T11:37:50",
+  "updated_at": "2026-12-09T12:03:56",
   "rubriques": {
     "textes": [
       {
@@ -52,6 +52,13 @@
       }
     ],
     "sons": [
+      {
+        "name": "serre cosmique",
+        "filename": "serre_cosmique.wav",
+        "path": "depots/sons/serre_cosmique.wav",
+        "ext": ".wav",
+        "size": 176444
+      },
       {
         "name": "serre",
         "filename": "serre.wav",
@@ -166,6 +173,20 @@
       }
     ],
     "images": [
+      {
+        "name": "batterie quantique",
+        "filename": "batterie_quantique.png",
+        "path": "depots/images/batterie_quantique.png",
+        "ext": ".png",
+        "size": 4743
+      },
+      {
+        "name": "verre fractal",
+        "filename": "verre_fractal.png",
+        "path": "depots/images/verre_fractal.png",
+        "ext": ".png",
+        "size": 16684
+      },
       {
         "name": "serrestyle",
         "filename": "serrestyle.gif",
