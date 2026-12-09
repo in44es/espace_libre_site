@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T11:12:08",
+  "updated_at": "2026-12-09T11:33:16",
   "rubriques": {
     "textes": [
       {
@@ -280,6 +280,14 @@
       }
     ],
     "fragments": [
+      {
+        "name": "serre nuit",
+        "filename": "serre_nuit.html",
+        "path": "depots/fragments/serre_nuit.html",
+        "ext": ".html",
+        "size": 2206,
+        "is_page": true
+      },
       {
         "name": "calage",
         "filename": "calage.html",

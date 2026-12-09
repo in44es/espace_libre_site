@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Serre de nuit sous la pluie</title>
+    <style>
+        body { background: #0a0d14; color: #c0d0e0; font-family: serif; margin: 0; padding: 2rem; display: flex; flex-direction: column; align-items: center; }
+        h1 { font-weight: normal; letter-spacing: 2px; color: #8ab4f8; }
+        .container { max-width: 600px; text-align: center; }
+        img { max-width: 100%; border-radius: 8px; box-shadow: 0 0 20px rgba(100,150,255,0.2); margin: 1.5rem 0; }
+        .poeme { font-style: italic; margin: 1.5rem 0; line-height: 1.6; color: #a0b0c0; }
+        .audio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+        audio { width: 100%; }
+        .piste { background: #131b2e; padding: 1rem; border-radius: 6px; border: 1px solid #1f2d4a; }
+        .piste label { display: block; font-size: 0.85rem; margin-bottom: 0.5rem; color: #7f9cf5; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Serre de nuit sous la pluie</h1>
+        <p class="poeme">
+            Sous les arceaux de fonte sombre, chaque goutte retient un peu de lune.<br>
+            Et la lune dépose un givre d'argent sur les feuilles.
+        </p>
+        
+        <img src="../images/serre_de_nuit.gif" alt="Serre de nuit sous la pluie">
+
+        <div class="audio-grid">
+            <div class="piste">
+                <label>Pluie sur la vitre</label>
+                <audio loop controls src="../sons/serre_pluie_vitre.wav"></audio>
+            </div>
+            <div class="piste">
+                <label>Souffle de bois</label>
+                <audio loop controls src="../sons/serre_souffle_bois.wav"></audio>
+            </div>
+            <div class="piste">
+                <label>Harmoniques de verre</label>
+                <audio loop controls src="../sons/serre_verre_harmoniques.wav"></audio>
+            </div>
+            <div class="piste">
+                <label>Gouttes cloches</label>
+                <audio loop controls src="../sons/serre_gouttes_cloches.wav"></audio>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
