@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T12:05:20",
+  "updated_at": "2026-12-09T12:07:13",
   "rubriques": {
     "textes": [
       {
@@ -343,6 +343,14 @@
       }
     ],
     "fragments": [
+      {
+        "name": "noot noot",
+        "filename": "noot_noot.html",
+        "path": "depots/fragments/noot_noot.html",
+        "ext": ".html",
+        "size": 716,
+        "is_page": true
+      },
       {
         "name": "club quantique",
         "filename": "club_quantique.html",
