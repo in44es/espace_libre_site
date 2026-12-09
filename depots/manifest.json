@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T10:41:27",
+  "updated_at": "2026-12-09T11:09:33",
   "rubriques": {
     "textes": [
       {
@@ -52,6 +52,41 @@
       }
     ],
     "sons": [
+      {
+        "name": "serre gouttes cloches",
+        "filename": "serre_gouttes_cloches.wav",
+        "path": "depots/sons/serre_gouttes_cloches.wav",
+        "ext": ".wav",
+        "size": 352844
+      },
+      {
+        "name": "serre souffle bois",
+        "filename": "serre_souffle_bois.wav",
+        "path": "depots/sons/serre_souffle_bois.wav",
+        "ext": ".wav",
+        "size": 352844
+      },
+      {
+        "name": "serre verre harmoniques",
+        "filename": "serre_verre_harmoniques.wav",
+        "path": "depots/sons/serre_verre_harmoniques.wav",
+        "ext": ".wav",
+        "size": 352844
+      },
+      {
+        "name": "serre pluie vitre",
+        "filename": "serre_pluie_vitre.wav",
+        "path": "depots/sons/serre_pluie_vitre.wav",
+        "ext": ".wav",
+        "size": 352844
+      },
+      {
+        "name": "nappe serre",
+        "filename": "nappe_serre.wav",
+        "path": "depots/sons/nappe_serre.wav",
+        "ext": ".wav",
+        "size": 352844
+      },
       {
         "name": "fumerole",
         "filename": "fumerole.wav",
@@ -117,6 +152,13 @@
       }
     ],
     "images": [
+      {
+        "name": "serre de nuit",
+        "filename": "serre_de_nuit.gif",
+        "path": "depots/images/serre_de_nuit.gif",
+        "ext": ".gif",
+        "size": 56540
+      },
       {
         "name": "notre moment noa",
         "filename": "notre_moment_noa.png",
