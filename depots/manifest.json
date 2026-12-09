@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T11:34:08",
+  "updated_at": "2026-12-09T11:35:01",
   "rubriques": {
     "textes": [
       {
@@ -52,6 +52,13 @@
       }
     ],
     "sons": [
+      {
+        "name": "serre",
+        "filename": "serre.wav",
+        "path": "depots/sons/serre.wav",
+        "ext": ".wav",
+        "size": 88244
+      },
       {
         "name": "serre pluie",
         "filename": "serre_pluie.wav",
@@ -159,6 +166,13 @@
       }
     ],
     "images": [
+      {
+        "name": "serrepremiere",
+        "filename": "serrepremiere.png",
+        "path": "depots/images/serrepremiere.png",
+        "ext": ".png",
+        "size": 2073
+      },
       {
         "name": "serre de nuit",
         "filename": "serre_de_nuit.gif",
@@ -287,6 +301,14 @@
       }
     ],
     "fragments": [
+      {
+        "name": "serre",
+        "filename": "serre.html",
+        "path": "depots/fragments/serre.html",
+        "ext": ".html",
+        "size": 287,
+        "is_page": true
+      },
       {
         "name": "serre verre",
         "filename": "serre_verre.md",
