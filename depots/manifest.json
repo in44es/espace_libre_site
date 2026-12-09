@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T10:40:29",
+  "updated_at": "2026-12-09T10:41:01",
   "rubriques": {
     "textes": [
       {
@@ -117,6 +117,13 @@
       }
     ],
     "images": [
+      {
+        "name": "notre moment",
+        "filename": "notre_moment.png",
+        "path": "depots/images/notre_moment.png",
+        "ext": ".png",
+        "size": 4362
+      },
       {
         "name": "tasse memoire",
         "filename": "tasse_memoire.png",
