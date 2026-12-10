@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-09T12:19:26",
+  "updated_at": "2026-12-10T12:05:37",
   "rubriques": {
     "textes": [
+      {
+        "name": "note tenue",
+        "filename": "note_tenue.txt",
+        "path": "depots/textes/note_tenue.txt",
+        "ext": ".txt",
+        "size": 535,
+        "content": "Une note, tenue\n\nElle ne va nulle part. C'est ce qui la rend supportable :\nune note qui cherche sa cadence fatigue ; une note qui reste\nlaisse à l'oreille le temps de s'habituer.\n\nPas d'accord. Pas de résolution. Pas de retour.\nUne fréquence, et quelqu'un qui ne cherche pas à la sauver.\n\nLe silence n'est pas son contraire. C'est son lieu.\nOn ne la remarque que lorsqu'elle s'arrête — c'est-à-dire\nau bout du fichier, à l'endroit exact où l'on a déjà\nrefermé la page.\n\nLe son est à côté. Il n'exige rien."
+      },
       {
         "name": "aube d hiver",
         "filename": "aube_d_hiver.txt",
@@ -52,6 +60,27 @@
       }
     ],
     "sons": [
+      {
+        "name": "masse sourde",
+        "filename": "masse-sourde.wav",
+        "path": "depots/sons/masse-sourde.wav",
+        "ext": ".wav",
+        "size": 396944
+      },
+      {
+        "name": "note tenue",
+        "filename": "note_tenue.wav",
+        "path": "depots/sons/note_tenue.wav",
+        "ext": ".wav",
+        "size": 441044
+      },
+      {
+        "name": "tuning fork",
+        "filename": "tuning_fork.wav",
+        "path": "depots/sons/tuning_fork.wav",
+        "ext": ".wav",
+        "size": 88244
+      },
       {
         "name": "tempete hd189733b",
         "filename": "tempete_hd189733b.wav",
@@ -194,6 +223,13 @@
       }
     ],
     "images": [
+      {
+        "name": "DIAPASOIR",
+        "filename": "DIAPASOIR.gif",
+        "path": "depots/images/DIAPASOIR.gif",
+        "ext": ".gif",
+        "size": 13799
+      },
       {
         "name": "hd189733b tempete",
         "filename": "hd189733b_tempete.png",
