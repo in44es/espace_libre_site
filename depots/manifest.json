@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T12:11:30",
+  "updated_at": "2026-12-10T12:12:23",
   "rubriques": {
     "textes": [
       {
@@ -414,6 +414,14 @@
       }
     ],
     "fragments": [
+      {
+        "name": "mur des riens",
+        "filename": "mur_des_riens.html",
+        "path": "depots/fragments/mur_des_riens.html",
+        "ext": ".html",
+        "size": 2791,
+        "is_page": true
+      },
       {
         "name": "noot noot",
         "filename": "noot_noot.html",
